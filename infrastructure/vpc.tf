@@ -41,6 +41,22 @@ resource "aws_subnet" "private_1" {
   }
 }
 
+# Thêm Public Subnet 2
+resource "aws_subnet" "public_2" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.2.0/24"
+  availability_zone       = "ap-southeast-1b" # Zone khác zone 1
+  map_public_ip_on_launch = true
+  tags = { Name = "${var.project_name}-public-2" }
+}
+
+# Thêm Private Subnet 2
+resource "aws_subnet" "private_2" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.4.0/24"
+  availability_zone = "ap-southeast-1b" # Zone khác zone 1
+  tags = { Name = "${var.project_name}-private-2" }
+}
 # 5. NAT Gateway (Giúp App trong Private Subnet tải update nhưng chặn chiều xâm nhập từ ngoài)
 resource "aws_eip" "nat" {
   domain = "vpc"

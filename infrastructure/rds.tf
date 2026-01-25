@@ -2,7 +2,7 @@
 resource "aws_db_subnet_group" "db_subnet_group" {
   name       = "${var.project_name}-db-subnets"
   # DevSecOps: Chỉ đặt DB trong vùng Private, không bao giờ ở Public
-  subnet_ids = [aws_subnet.private_1.id] 
+  subnet_ids = [aws_subnet.private_1.id, aws_subnet.private_2.id] 
 
   tags = { Name = "${var.project_name}-db-subnet-group" }
 }
@@ -45,7 +45,7 @@ resource "aws_rds_cluster" "db_cluster" {
   storage_encrypted       = true # Luôn mã hóa dữ liệu tĩnh
   skip_final_snapshot     = true # Chỉ dùng cho môi trường Lab/Dev
   
-  backup_retention_period = 5
+  backup_retention_period = 1
   preferred_backup_window = "19:00-21:00"
 }
 
