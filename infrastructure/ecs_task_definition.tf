@@ -51,5 +51,5 @@ resource "aws_ecs_task_definition" "app" {
 # 2. Tạo log group để theo dõi (Monitoring)
 resource "aws_cloudwatch_log_group" "ecs_logs" {
   name              = "/ecs/${var.project_name}-logs"
-  retention_in_days = 7
+  #retention_in_days = 7
 }
