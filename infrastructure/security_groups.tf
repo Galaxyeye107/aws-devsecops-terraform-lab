@@ -43,7 +43,8 @@ resource "aws_security_group" "app_sg" {
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"
-    security_groups = [aws_security_group.alb_sg.id] # CHỈ tin tưởng ALB
+    cidr_blocks     = ["0.0.0.0/0"] # DUNG CHO TEST TẠM THỜI KHI CHƯA CÓ ALB
+    #security_groups = [aws_security_group.alb_sg.id] # CHỈ tin tưởng ALB
   }
 
   egress {

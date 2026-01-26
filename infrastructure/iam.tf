@@ -2,6 +2,12 @@
 # 1. TẠO ROLE (THẺ BÀI) CHO ECS
 # Role này cho phép dịch vụ ECS "mượn danh nghĩa" để thực hiện các hành động trên AWS
 # =============================================================================
+# Gắn policy mặc định của AWS cho ECS Execution (thực hiện có thể làm dư thừa so với cấu hình chi tiết nhưng sẽ đẩy nhanh tiến độ triển khai dev)
+/*resource "aws_iam_role_policy_attachment" "ecs_execution_standard" {
+  role       = aws_iam_role.ecs_task_role.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+}*/
+# =============================================================================
 resource "aws_iam_role" "ecs_task_role" {
   name = "${var.project_name}-ecs-task-role"
 
