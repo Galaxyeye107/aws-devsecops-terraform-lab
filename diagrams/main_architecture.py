@@ -14,7 +14,7 @@ graph_attr = {
     "splines": "ortho", # Giúp đường kẻ vuông góc, chuyên nghiệp hơn
 }
 
-with Diagram("Kiến trúc DevSecOps Lab - High Level Design", 
+with Diagram(" DevSecOps Lab - High Level Design", 
              show=False, 
              direction="LR", 
              filename="architecture", 
