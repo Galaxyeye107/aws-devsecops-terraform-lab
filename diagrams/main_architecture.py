@@ -31,7 +31,7 @@ with Diagram("Kiến trúc DevSecOps Lab - High Level Design",
     with Cluster("AWS Region: ap-southeast-1"):
         igw = InternetGateway("Internet Gateway")
         
-        with Cluster("VPC: tritueviet-vpc"):
+        with Cluster("VPC: devsecops-vpc"):
             
             with Cluster("Public Subnet (Traffic Entry)"):
                 nat_gw = NATGateway("NAT Gateway")
